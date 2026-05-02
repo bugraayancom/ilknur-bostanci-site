@@ -1,25 +1,31 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
-
 /**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+ * Home — Editorial Botanic Clinic
+ * Tek sayfa muayene polikliniği tanıtımı
  */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+import Header from "@/components/site/Header";
+import Hero from "@/components/site/Hero";
+import About from "@/components/site/About";
+import Services from "@/components/site/Services";
+import Process from "@/components/site/Process";
+import Testimonials from "@/components/site/Testimonials";
+import Faq from "@/components/site/Faq";
+import Contact from "@/components/site/Contact";
+import Footer from "@/components/site/Footer";
 
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="min-h-screen flex flex-col grain">
+      <Header />
+      <main className="flex-1">
+        <Hero />
+        <About />
+        <Services />
+        <Process />
+        <Testimonials />
+        <Faq />
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
