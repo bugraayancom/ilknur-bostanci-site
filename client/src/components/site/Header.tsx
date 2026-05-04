@@ -4,7 +4,8 @@
  * Sol: Monogram + iki satırlı isim. Orta: kısa nav. Sağ: telefon CTA.
  */
 import { useEffect, useState } from "react";
-import { Phone, Menu, X } from "lucide-react";
+import { Phone, Menu, X, Leaf } from "lucide-react";
+import { Link } from "wouter";
 
 const NAV = [
   { href: "#hakkinda", label: "Hakkında", num: "01" },
@@ -62,6 +63,13 @@ export default function Header() {
               {n.label}
             </a>
           ))}
+          <Link
+            href="/harita"
+            className="link-underline inline-flex items-center gap-1.5 text-[0.92rem] text-[var(--color-moss)] hover:opacity-80 transition-opacity"
+          >
+            <Leaf className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Polen Haritası
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -101,6 +109,14 @@ export default function Header() {
                 <span className="font-display text-2xl">{n.label}</span>
               </a>
             ))}
+            <Link
+              href="/harita"
+              onClick={() => setOpen(false)}
+              className="flex items-baseline gap-3 text-[var(--color-moss)]"
+            >
+              <span className="label-section-num text-xs opacity-70 w-8">06</span>
+              <span className="font-display text-2xl">Polen Haritası</span>
+            </Link>
             <a href="tel:+905302454226" className="btn-primary w-full justify-center mt-2">
               <Phone className="w-4 h-4" /> +90 530 245 42 26
             </a>

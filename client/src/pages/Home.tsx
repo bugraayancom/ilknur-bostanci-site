@@ -1,6 +1,6 @@
 /**
  * Home — Editorial Botanic Clinic
- * Tek sayfa muayene polikliniği tanıtımı
+ * Tek sayfa muayene polikliniği tanıtımı (giriş gerektirmez).
  */
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
