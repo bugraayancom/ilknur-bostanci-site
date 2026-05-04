@@ -25,10 +25,14 @@
 - [x] GitHub repoyu güncelle
 - [x] Sonucu kullanıcıya sun
 
-## Polen Haritası Güncelleme Senkronu
-- [ ] ankara-polen-haritasi reposunun güncel sürümünü çek ve önceki snapshot ile diff al
-- [ ] Server tarafı (pollen.ts, pollenProxy, schema, env) farkını uygula
-- [ ] Client tarafı (PollenMap, data/pollen.ts, ilgili hook'lar, stiller) farkını uygula
-- [ ] /harita sayfasını (Harita.tsx) yeni veri/UI sözleşmesine uyarla
-- [ ] Vitest ve manuel /harita kontrolü yap
-- [ ] Checkpoint kaydet, GitHub repoyu güncelle, sonucu sun
+## Polen Haritası Güncelleme Senkronu (1:1 Tam Senkron)
+- [x] ankara-polen-haritasi reposunun güncel sürümünü çek ve önceki snapshot ile diff al (8 yeni commit)
+- [x] Server tarafı: airQuality.ts + airProxy.ts + pollen.ts (plant görselleri) + routers.ts + index.ts kaydı
+- [x] Client tarafı: AirQualityCard, PlantSpotlight, güncel PollenMap, data/pollen.ts (audience tabs, plants), data/doctor.ts (whatsapp/instagram/facebook/puanlar)
+- [x] /harita sayfasını (Harita.tsx) yeni veri/UI sözleşmesine uyarla (Home.tsx 1:1 import + return-to-home strip)
+- [x] index.css'e bg-elegant-grain ve gold-divider utility'lerini ekle
+- [x] AirQuality router için vitest yaz ve canlı API çağrısını doğrula (7/7 test pass)
+- [x] Manuel /harita kontrolü - canlı veri tüm bileşenlerde çalışıyor
+- [x] Checkpoint kaydet (4e516d44)
+- [ ] GitHub repoyu güncelle
+- [ ] Sonucu kullanıcıya sun
