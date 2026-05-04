@@ -21,6 +21,14 @@
 - [x] Header'a Polen Haritası linkini ekle (mobil + desktop)
 - [x] GOOGLE_POLLEN_API_KEY secret'ını talep et ve ayarla
 - [x] Pollen router için vitest yaz ve canlı API çağrısını doğrula
-- [ ] Checkpoint kaydet
-- [ ] GitHub repoyu güncelle
-- [ ] Sonucu kullanıcıya sun
+- [x] Checkpoint kaydet
+- [x] GitHub repoyu güncelle
+- [x] Sonucu kullanıcıya sun
+
+## Polen Haritası Güncelleme Senkronu
+- [ ] ankara-polen-haritasi reposunun güncel sürümünü çek ve önceki snapshot ile diff al
+- [ ] Server tarafı (pollen.ts, pollenProxy, schema, env) farkını uygula
+- [ ] Client tarafı (PollenMap, data/pollen.ts, ilgili hook'lar, stiller) farkını uygula
+- [ ] /harita sayfasını (Harita.tsx) yeni veri/UI sözleşmesine uyarla
+- [ ] Vitest ve manuel /harita kontrolü yap
+- [ ] Checkpoint kaydet, GitHub repoyu güncelle, sonucu sun

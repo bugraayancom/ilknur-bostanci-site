@@ -311,3 +311,18 @@
 .fade-up-3 { animation-delay: 0.32s; }
 .fade-up-4 { animation-delay: 0.46s; }
 .fade-up-5 { animation-delay: 0.6s; }
+
+
+/* Polen haritası sayfası için ek utility'ler */
+@layer utilities {
+  .bg-elegant-grain {
+    background-image:
+      radial-gradient(at 20% 0%, oklch(0.92 0.04 165 / 0.45) 0px, transparent 50%),
+      radial-gradient(at 80% 100%, oklch(0.85 0.05 145 / 0.35) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, oklch(0.985 0.008 95) 0px, transparent 70%);
+  }
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.7 0.08 85 / 0.6), transparent);
+  }
+}

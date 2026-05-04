@@ -58,6 +58,8 @@ interface PollenMapProps {
   districts: DistrictPin[];
   selectedDistrictId?: string | null;
   userLocation?: google.maps.LatLngLiteral | null;
+  heatmapVisible?: boolean;
+  heatmapOpacity?: number;
   onDistrictClick?: (districtId: string) => void;
   onMapReady?: (map: google.maps.Map) => void;
 }
@@ -70,6 +72,8 @@ export function PollenMap({
   districts,
   selectedDistrictId,
   userLocation,
+  heatmapVisible = true,
+  heatmapOpacity = 0.35,
   onDistrictClick,
   onMapReady,
 }: PollenMapProps) {
@@ -104,9 +108,24 @@ export function PollenMap({
       zoomControl: true,
       streetViewControl: false,
       gestureHandling: "greedy",
+      backgroundColor: "#f6f6f3",
       styles: [
+        // Sade & açık harita stili: tüm kara yüzeyleri nötr fildişi, sular soluk gri-mavi
+        { elementType: "geometry", stylers: [{ color: "#f6f6f3" }] },
+        { elementType: "labels.text.fill", stylers: [{ color: "#5b6660" }] },
+        { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
         { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] },
         { featureType: "transit", elementType: "labels", stylers: [{ visibility: "off" }] },
+        { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#f6f6f3" }] },
+        { featureType: "landscape.natural", elementType: "geometry", stylers: [{ color: "#f0f1ec" }] },
+        { featureType: "poi", elementType: "geometry", stylers: [{ color: "#ececea" }] },
+        { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#e8ebe1" }] },
+        { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+        { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#fefcf3" }] },
+        { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#e6dfb6" }] },
+        { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#cfd6cf" }] },
+        { featureType: "water", elementType: "geometry", stylers: [{ color: "#dbe6ea" }] },
+        { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#7a8a8e" }] },
       ],
     });
     setMap(newMap);
@@ -125,10 +144,11 @@ export function PollenMap({
       if (idx >= 0) map.overlayMapTypes.removeAt(idx);
       overlayRef.current = null;
     }
+    if (!heatmapVisible) return;
     overlayRef.current = new window.google.maps.ImageMapType({
       name: layer,
       tileSize: new window.google.maps.Size(256, 256),
-      opacity: 0.75,
+      opacity: Math.max(0, Math.min(1, heatmapOpacity)),
       maxZoom: 16,
       minZoom: 0,
       getTileUrl: (coord, zoom) => {
@@ -145,7 +165,7 @@ export function PollenMap({
         overlayRef.current = null;
       }
     };
-  }, [layer, map]);
+  }, [layer, map, heatmapVisible, heatmapOpacity]);
 
   // District markers
   useEffect(() => {
@@ -223,7 +243,23 @@ export function PollenMap({
   return (
     <div
       ref={mapContainer}
-      className={cn("w-full h-[520px] rounded-xl overflow-hidden", className)}
+      data-pollen-map="true"
+      onMouseDown={(e) => {
+        // Engelle: harita üzerinde çift tıklama veya sürükleme sırasında metin/öge seçimi oluşmasın
+        if (e.detail > 1) e.preventDefault();
+      }}
+      className={cn(
+        "w-full h-[520px] rounded-xl overflow-hidden select-none",
+        className,
+      )}
+      style={{
+        WebkitUserSelect: "none",
+        MozUserSelect: "none",
+        msUserSelect: "none",
+        userSelect: "none",
+        WebkitTapHighlightColor: "transparent",
+        backgroundColor: "#f4f5f3",
+      }}
     />
   );
 }

@@ -65,6 +65,13 @@ export type DailyPollen = {
     upi: number;
     category: string;
     color: string;
+    pictureUrl?: string;
+    pictureCloseupUrl?: string;
+    family?: string;
+    season?: string;
+    specialColors?: string;
+    specialShapes?: string;
+    crossReactions?: string;
   }[];
 };
 
@@ -177,7 +184,7 @@ async function fetchLiveForecast(
   url.searchParams.set("location.longitude", String(lng));
   url.searchParams.set("days", String(days));
   url.searchParams.set("languageCode", "tr");
-  url.searchParams.set("plantsDescription", "false");
+  url.searchParams.set("plantsDescription", "true");
   url.searchParams.set("key", key);
 
   const resp = await fetch(url.toString());
@@ -206,6 +213,13 @@ async function fetchLiveForecast(
       upi: pl.indexInfo?.value ?? 0,
       category: pl.indexInfo?.category ?? UPI_CATEGORY_TR[pl.indexInfo?.value ?? 0],
       color: colorToHex(pl.indexInfo?.color),
+      pictureUrl: pl.plantDescription?.picture,
+      pictureCloseupUrl: pl.plantDescription?.pictureCloseup,
+      family: pl.plantDescription?.family,
+      season: pl.plantDescription?.season,
+      specialColors: pl.plantDescription?.specialColors,
+      specialShapes: pl.plantDescription?.specialShapes,
+      crossReactions: pl.plantDescription?.crossReaction,
     })),
   }));
   return { regionCode: data.regionCode ?? "TR", isLive: true, daily };

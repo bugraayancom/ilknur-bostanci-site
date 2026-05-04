@@ -67,3 +67,96 @@ export function formatTrDate(iso: string) {
   const dow = TR_DAY_NAMES[date.getUTCDay()];
   return { short: `${day} ${month}`, long: `${day} ${month} ${y} • ${dow}`, dow };
 }
+
+
+/* -------------------------------------------------------------- */
+/*  Hassas grup sekmeleri (Pollen API healthRecommendations sırası) */
+/* -------------------------------------------------------------- */
+export const AUDIENCE_TABS = [
+  {
+    id: "general",
+    label: "Genel Halk",
+    short: "Genel",
+    description: "Sağlıklı yetişkinler ve günlük aktiviteler için genel öneriler.",
+    icon: "👥",
+  },
+  {
+    id: "elderly",
+    label: "Hassas Gruplar",
+    short: "Hassas",
+    description: "Çocuklar, yaşlılar ve hamileler için ilave önlemler.",
+    icon: "👶",
+  },
+  {
+    id: "lung",
+    label: "Astım & Akciğer",
+    short: "Astım",
+    description: "Astım, KOAH ve kronik akciğer hastalığı olanlara özel öneriler.",
+    icon: "🫁",
+  },
+  {
+    id: "athletes",
+    label: "Spor Yapanlar",
+    short: "Spor",
+    description: "Açık havada egzersiz veya spor yapanlar için öneriler.",
+    icon: "🏃",
+  },
+] as const;
+
+export type AudienceId = (typeof AUDIENCE_TABS)[number]["id"];
+
+/* -------------------------------------------------------------- */
+/*  Bitki Türkçe sözlüğü                                            */
+/*  (Pollen API'nin döndürdüğü `code` alanına göre)                 */
+/* -------------------------------------------------------------- */
+export type PlantTranslation = {
+  name: string;
+  latin?: string;
+  type: "TREE" | "GRASS" | "WEED";
+  emoji: string;
+  shortDesc: string;
+};
+
+export const PLANT_TR: Record<string, PlantTranslation> = {
+  ALDER: { name: "Kızılağaç", latin: "Alnus", type: "TREE", emoji: "🌳",
+    shortDesc: "Ankara çevresinde dere kenarlarında bulunur; erken ilkbahar polen kaynağıdır." },
+  ASH: { name: "Dişbudak", latin: "Fraxinus", type: "TREE", emoji: "🌳",
+    shortDesc: "Bahar başlarında çiçeklenen yaygın bir park ağacıdır." },
+  BIRCH: { name: "Huş Ağacı", latin: "Betula", type: "TREE", emoji: "🌳",
+    shortDesc: "Türkiye'nin en güçlü alerjenlerinden biri; mart–nisan zirvede." },
+  COTTONWOOD: { name: "Kavak", latin: "Populus", type: "TREE", emoji: "🌳",
+    shortDesc: "Beyaz tüylü tohumları ile bilinir; ilkbaharda yoğun polen üretir." },
+  ELM: { name: "Karaağaç", latin: "Ulmus", type: "TREE", emoji: "🌳",
+    shortDesc: "Şubat–nisan arasında çiçeklenen geniş yapraklı ağaç." },
+  MAPLE: { name: "Akçaağaç", latin: "Acer", type: "TREE", emoji: "🌳",
+    shortDesc: "Park ve bahçelerde yaygın; orta düzeyde alerjen." },
+  OLIVE: { name: "Zeytin", latin: "Olea europaea", type: "TREE", emoji: "🫒",
+    shortDesc: "Akdeniz iklimine özgü; mayıs–haziran arası polen üretir." },
+  JUNIPER: { name: "Ardıç", latin: "Juniperus", type: "TREE", emoji: "🌲",
+    shortDesc: "Ankara çevresinde yaygın; kış sonu–ilkbahar polen kaynağı." },
+  OAK: { name: "Meşe", latin: "Quercus", type: "TREE", emoji: "🌳",
+    shortDesc: "Geç ilkbaharda yoğun polen üreten geniş yapraklı ağaç." },
+  PINE: { name: "Çam", latin: "Pinus", type: "TREE", emoji: "🌲",
+    shortDesc: "Sarı polen bulutları ile dikkat çeker; alerjen seviyesi orta." },
+  CYPRESS_PINE: { name: "Servi & Selvi", latin: "Cupressaceae", type: "TREE", emoji: "🌲",
+    shortDesc: "Servigiller ailesi; kış sonu polenleri yoğunlaşır." },
+  HAZEL: { name: "Fındık", latin: "Corylus", type: "TREE", emoji: "🌰",
+    shortDesc: "Çok erken ilkbahar (şubat) polen kaynağı." },
+  GRAMINALES: { name: "Çayır Otları", latin: "Poaceae", type: "GRASS", emoji: "🌾",
+    shortDesc: "Mayıs–temmuz arasında yoğunlaşan en yaygın çimen polen kaynağı." },
+  RAGWEED: { name: "Kanaryaotu", latin: "Ambrosia", type: "WEED", emoji: "🌿",
+    shortDesc: "Yaz sonu–sonbahar başında etkili güçlü alerjen." },
+  MUGWORT: { name: "Pelin Otu", latin: "Artemisia", type: "WEED", emoji: "🌿",
+    shortDesc: "Ankara bozkırında yaygın; ağustos–eylül polenleri yüksektir." },
+};
+
+export function plantInfoFor(code: string, fallbackName?: string): PlantTranslation {
+  return (
+    PLANT_TR[code] ?? {
+      name: fallbackName || code,
+      type: "WEED",
+      emoji: "🌿",
+      shortDesc: "Bu bitki türü hakkında daha fazla bilgi için hekiminize danışın.",
+    }
+  );
+}
